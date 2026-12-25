@@ -51,8 +51,8 @@ onMounted(() => {
     <h1>文章列表</h1>
     <p class="muted">共 {{ blog.posts.length }} 篇 · 累计浏览 {{ blog.totalViews }}</p>
 
-    <!-- 任务六：加载中 -->
-    <p v-if="blog.status === 'loading'" class="notice">正在载入……</p>
+    <!-- 任务六：加载中（idle 也算，否则首帧会闪一下空态） -->
+    <p v-if="blog.status === 'loading' || blog.status === 'idle'" class="notice">正在载入……</p>
 
     <!-- 任务六：失败与重试 -->
     <div v-else-if="blog.status === 'error'" class="notice notice--error">

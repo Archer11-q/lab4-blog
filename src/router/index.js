@@ -1,5 +1,5 @@
 // src/router/index.js —— Vue Router：动态路由、catch-all 404、beforeEach 守卫
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 import Home from '@/views/Home.vue'
 import { useBlogStore } from '@/stores/blog'
 
@@ -30,7 +30,10 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
+  history:
+    import.meta.env.VITE_STATIC_DEMO === 'true'
+      ? createWebHashHistory(import.meta.env.BASE_URL)
+      : createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior: () => ({ top: 0 }),
 })
